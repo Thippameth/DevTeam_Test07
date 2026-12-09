@@ -46,7 +46,6 @@ hr {
     box-shadow: 0 0 10px var(--xeno-green);
 }
 
-/* ================= HEADER & NAV ================= */
 header {
     width: 100%;
     max-width: 750px;
@@ -67,7 +66,7 @@ header h1 {
     margin-bottom: 18px;
 }
 
-/* สัญลักษณ์ต่างดาวประดับหัวข้อ */
+
 header h1::before {
     content: "◈ ";
     -webkit-text-fill-color: var(--xeno-green);
@@ -105,7 +104,6 @@ nav a:hover, nav a.active {
     transform: translateY(-2px);
 }
 
-/* ================= MAIN CONTAINER ================= */
 main {
     width: 100%;
     max-width: 560px;
@@ -125,7 +123,6 @@ main {
     position: relative;
 }
 
-/* แถบสถานะพลังงานด้านบนกล่อง */
 main::before {
     content: "SYS.AUTH // XENO-NODE 09";
     display: block;
@@ -151,7 +148,6 @@ main > p {
     margin-bottom: 25px;
 }
 
-/* ================= FORM & INPUTS ================= */
 form p {
     margin-bottom: 20px;
 }
@@ -190,7 +186,6 @@ input::placeholder {
     color: rgba(122, 148, 168, 0.5);
 }
 
-/* เอฟเฟกต์เมื่อคลิกพิมพ์ข้อมูล */
 input:focus,
 textarea:focus {
     border-color: var(--xeno-green);
@@ -204,7 +199,6 @@ textarea {
     min-height: 90px;
 }
 
-/* ================= BUTTONS ================= */
 form p:last-child {
     display: flex;
     gap: 15px;
@@ -225,7 +219,6 @@ button {
     clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
 }
 
-/* ปุ่มยืนยัน (พลังงานชีวภาพต่างดาว) */
 button[type="submit"] {
     background: linear-gradient(135deg, var(--xeno-green), var(--cyber-cyan));
     color: #03070b;
@@ -238,7 +231,6 @@ button[type="submit"]:hover {
     transform: translateY(-2px);
 }
 
-/* ปุ่มล้างข้อมูล (โหมดสแตนด์บาย) */
 button[type="reset"] {
     background: transparent;
     color: var(--text-dim);
