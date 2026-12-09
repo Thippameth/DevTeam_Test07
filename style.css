@@ -1,91 +1,170 @@
 
-/* ตกแต่งพื้นหลัง */
-body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #e3f2fd, #b4f4c5);
-    margin: 0;
-    padding: 40px 15px;
-}
-
-/* กล่องฟอร์ม */
-div {
-    background-color: white;
-    max-width: 550px;
-    margin: auto;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
-}
-
-/* หัวข้อ */
-h1 {
-    text-align: center;
-    color: #1565c0;
-    font-size: 26px;
-    margin-bottom: 30px;
-}
-
-/* ข้อความ Label */
-label {
-    display: inline-block;
-    font-weight: bold;
-    color: #333;
-    margin-bottom: 8px;
-}
-
-/* ช่องกรอกข้อมูล */
-input[type="text"],
-input[type="number"],
-input[type="tel"],
-input[type="email"],
-select {
-    width: 100%;
-    padding: 12px;
-    margin-top: 8px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
+/* ตั้งค่าพื้นฐาน */
+* {
     box-sizing: border-box;
-    font-size: 15px;
 }
 
-/* เมื่อคลิกช่องกรอก */
-input:focus, select:focus {
-    outline: none;
-    border-color: #2d85dc;
-    box-shadow: 0 0 5px rgba(25,118,210,0.3);
+body {
+    font-family: Arial, "Sarabun", sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f1f6fc;
+    color: #333;
 }
 
-/* ปุ่ม */
-button {
-    padding: 12px 25px;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    cursor: pointer;
+/* ส่วนหัวเว็บไซต์ */
+header {
+    background: linear-gradient(135deg, #0878d1, #004b91);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    margin: 0 0 20px;
+    font-size: 32px;
+}
+
+nav {
     margin-top: 15px;
 }
 
-/* ปุ่มส่งใบสมัคร */
-button[type="submit"] {
-    background-color: #0d47a1;
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 15px;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background-color: white;
+    color: #0878d1;
+    border-radius: 8px;
+}
+
+header hr {
+    display: none;
+}
+
+/* เนื้อหาหลัก */
+main {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+main h2 {
+    text-align: center;
+    color: #0878d1;
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+/* ตารางสินค้า */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    border: none;
+}
+
+thead {
+    background-color: #0878d1;
     color: white;
 }
 
-button[type="submit"]:hover {
-    background-color: #0d47a1;
+th {
+    padding: 16px 10px;
+    font-size: 16px;
 }
 
-/* ปุ่มยกเลิก */
-button[type="reset"] {
-    background-color: #0d47a1;
+td {
+    padding: 15px 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+tbody tr {
+    transition: 0.3s;
+}
+
+tbody tr:hover {
+    background-color: #eaf5ff;
+}
+
+/* รูปภาพสินค้า */
+td img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid #e0eaf5;
+}
+
+/* ชื่อและรายละเอียดสินค้า */
+td strong {
+    color: #005ca9;
+    font-size: 16px;
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+/* ปุ่มสั่งซื้อ */
+td a {
+    display: inline-block;
+    background-color: #0878d1;
     color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
 }
 
-button[type="reset"]:hover {
-    background-color: #e65100;
+td a:hover {
+    background-color: #004b91;
+    transform: translateY(-2px);
 }
 
-/* จัดระยะห่าง */
-input[type="radio"] {
-    margin: 10px 5px;
+/* ส่วนท้ายเว็บไซต์ */
+footer {
+    background-color: #003e70;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+footer hr {
+    display: none;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* รองรับหน้าจอโทรศัพท์ */
+@media screen and (max-width: 768px) {
+    main {
+        margin: 15px;
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 700px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    nav a {
+        padding: 8px;
+        font-size: 14px;
+    }
 }
