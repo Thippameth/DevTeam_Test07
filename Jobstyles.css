@@ -1,0 +1,277 @@
+/* =========================================
+   XENO-TECH CYBERPUNK THEME (Jobstyles.css)
+   ========================================= */
+
+:root {
+    --bg-void: #05070a;
+    --bg-panel: rgba(12, 18, 28, 0.85);
+    --xeno-green: #00ff9d;
+    --cyber-cyan: #00d4ff;
+    --alien-purple: #9d00ff;
+    --text-main: #e0f7fa;
+    --text-dim: #7a94a8;
+    --border-glow: rgba(0, 255, 157, 0.35);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* พื้นหลังตารางพลังงานและบรรยากาศอวกาศ */
+body {
+    background-color: var(--bg-void);
+    background-image: 
+        radial-gradient(circle at 15% 20%, rgba(157, 0, 255, 0.15), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(0, 255, 157, 0.12), transparent 40%),
+        linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 35px 35px, 35px 35px;
+    color: var(--text-main);
+    font-family: 'Prompt', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ซ่อนเส้น hr แบบเก่าแล้วใช้เส้นแสงนีออนแทน */
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--xeno-green), var(--cyber-cyan), transparent);
+    margin: 20px 0;
+    box-shadow: 0 0 10px var(--xeno-green);
+}
+
+/* ================= HEADER & NAV ================= */
+header {
+    width: 100%;
+    max-width: 750px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+header h1 {
+    font-family: 'Orbitron', 'Prompt', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, var(--xeno-green), var(--cyber-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 25px rgba(0, 255, 157, 0.4);
+    margin-bottom: 18px;
+}
+
+/* สัญลักษณ์ต่างดาวประดับหัวข้อ */
+header h1::before {
+    content: "◈ ";
+    -webkit-text-fill-color: var(--xeno-green);
+}
+header h1::after {
+    content: " ◈";
+    -webkit-text-fill-color: var(--cyber-cyan);
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav a {
+    color: var(--text-main);
+    text-decoration: none;
+    padding: 8px 18px;
+    font-size: 0.95rem;
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    background: rgba(0, 212, 255, 0.05);
+    /* ตัดมุมเฉียงสไตล์ยานอวกาศต่างดาว */
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+nav a:hover, nav a.active {
+    background: rgba(0, 255, 157, 0.18);
+    border-color: var(--xeno-green);
+    color: var(--xeno-green);
+    box-shadow: 0 0 15px rgba(0, 255, 157, 0.4);
+    transform: translateY(-2px);
+}
+
+/* ================= MAIN CONTAINER ================= */
+main {
+    width: 100%;
+    max-width: 560px;
+    background: var(--bg-panel);
+    backdrop-filter: blur(12px);
+    padding: 35px 40px;
+    border: 1px solid var(--border-glow);
+    /* กรอบตัดมุมเรขาคณิตแบบ Xenotech */
+    clip-path: polygon(
+        25px 0, 100% 0, 
+        100% calc(100% - 25px), calc(100% - 25px) 100%, 
+        0 100%, 0 25px
+    );
+    box-shadow: 
+        0 0 40px rgba(0, 0, 0, 0.8),
+        inset 0 0 25px rgba(0, 255, 157, 0.08);
+    position: relative;
+}
+
+/* แถบสถานะพลังงานด้านบนกล่อง */
+main::before {
+    content: "SYS.AUTH // XENO-NODE 09";
+    display: block;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: var(--cyber-cyan);
+    margin-bottom: 10px;
+    opacity: 0.8;
+}
+
+main h2 {
+    font-size: 1.6rem;
+    color: var(--xeno-green);
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(0, 255, 157, 0.3);
+}
+
+main > p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+}
+
+/* ================= FORM & INPUTS ================= */
+form p {
+    margin-bottom: 20px;
+}
+
+label {
+    display: inline-block;
+    font-size: 0.9rem;
+    color: var(--cyber-cyan);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+
+label::before {
+    content: "▸ ";
+    color: var(--xeno-green);
+}
+
+input[type="tel"],
+input[type="password"],
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(3, 6, 12, 0.85);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    border-left: 3px solid var(--cyber-cyan);
+    color: #ffffff;
+    font-family: 'Prompt', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s ease;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+
+input::placeholder {
+    color: rgba(122, 148, 168, 0.5);
+}
+
+/* เอฟเฟกต์เมื่อคลิกพิมพ์ข้อมูล */
+input:focus,
+textarea:focus {
+    border-color: var(--xeno-green);
+    border-left: 4px solid var(--xeno-green);
+    background: rgba(0, 255, 157, 0.05);
+    box-shadow: 0 0 18px rgba(0, 255, 157, 0.25);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* ================= BUTTONS ================= */
+form p:last-child {
+    display: flex;
+    gap: 15px;
+    margin-top: 28px;
+    margin-bottom: 0;
+}
+
+button {
+    flex: 1;
+    padding: 13px 20px;
+    font-family: 'Prompt', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+
+/* ปุ่มยืนยัน (พลังงานชีวภาพต่างดาว) */
+button[type="submit"] {
+    background: linear-gradient(135deg, var(--xeno-green), var(--cyber-cyan));
+    color: #03070b;
+    box-shadow: 0 0 20px rgba(0, 255, 157, 0.4);
+}
+
+button[type="submit"]:hover {
+    filter: brightness(1.15);
+    box-shadow: 0 0 30px rgba(0, 255, 157, 0.75);
+    transform: translateY(-2px);
+}
+
+/* ปุ่มล้างข้อมูล (โหมดสแตนด์บาย) */
+button[type="reset"] {
+    background: transparent;
+    color: var(--text-dim);
+    border: 1px solid rgba(157, 0, 255, 0.5);
+}
+
+button[type="reset"]:hover {
+    background: rgba(157, 0, 255, 0.15);
+    color: #e2b0ff;
+    border-color: var(--alien-purple);
+    box-shadow: 0 0 15px rgba(157, 0, 255, 0.4);
+}
+
+/* ================= FOOTER ================= */
+footer {
+    width: 100%;
+    max-width: 750px;
+    text-align: center;
+    margin-top: 25px;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+/* รองรับหน้าจอมือถือ */
+@media (max-width: 480px) {
+    main {
+        padding: 25px 20px;
+    }
+    header h1 {
+        font-size: 1.6rem;
+    }
+    form p:last-child {
+        flex-direction: column;
+    }
+}
